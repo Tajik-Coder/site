@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Bot Developer Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for fade-in animation and smooth scrolling */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-in forwards;
+            background-color: #0a0a0a;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        /* Smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom gradient for text */
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Project card hover effect */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.1);
+        }
+        
+        /* Skill badges styling */
+        .skill-badge {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #111;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="text-gray-300">
+    <!-- Header with Navigation -->
+    <header class="fixed w-full top-0 z-50 bg-black/90 backdrop-blur-sm border-b border-gray-900">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="#" class="text-xl font-bold gradient-text">BotDev<span class="text-blue-500">.</span></a>
+            
+            <!-- Navigation Menu -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="hover:text-blue-400 transition-colors">About</a>
+                <a href="#projects" class="hover:text-blue-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors">Contact</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-900/95 backdrop-blur-sm px-6 py-4 border-b border-gray-800">
+            <div class="flex flex-col space-y-4">
+                <a href="#about" class="hover:text-blue-400 transition-colors py-2">About</a>
+                <a href="#projects" class="hover:text-blue-400 transition-colors py-2">Projects</a>
+                <a href="#contact" class="hover:text-blue-400 transition-colors py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center pt-16">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Column - Text Content -->
+                <div class="order-2 lg:order-1">
+                    <p class="text-blue-400 mb-4 font-medium">HELLO, I'M A</p>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white mb-6">
+                        <!-- Replace with your name -->
+                        <span class="gradient-text">Alex Chen</span>
+                    </h1>
+                    <h2 class="text-3xl md:text-4xl font-semibold text-gray-300 mb-6">
+                        I build high-performance Telegram Bots
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 max-w-2xl">
+                        I create intelligent Telegram bots that automate workflows, integrate AI capabilities, 
+                        and enhance user engagement for businesses and communities worldwide.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#contact" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                            Hire Me
+                        </a>
+                        <a href="#projects" class="border border-gray-700 hover:border-blue-500 text-gray-300 hover:text-blue-400 font-semibold py-3 px-8 rounded-lg transition-all duration-300">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right Column - Illustration/Image -->
+                <div class="order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-gray-800 shadow-2xl">
+                        <!-- Replace with your photo -->
+                        <div class="w-full h-full bg-gradient-to-br from-blue-900/30 to-purple-900/30 flex items-center justify-center">
+                            <i class="fas fa-robot text-8xl text-blue-500"></i>
+                        </div>
+                        <!-- Alternatively, you can use an actual image:
+                        <img src="your-photo.jpg" alt="Your Name" class="w-full h-full object-cover">
+                        -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-black to-gray-900/50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-white mb-4 text-center">About Me</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-3xl mx-auto">
+                I specialize in creating sophisticated Telegram bots with seamless user experiences, 
+                robust backend architectures, and cutting-edge AI integrations.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Skills Section -->
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-6">My Technical Skills</h3>
+                    <div class="flex flex-wrap gap-3 mb-8">
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">Python</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">Aiogram</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">SQLite</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">PostgreSQL</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">AI Integration</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">REST APIs</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">Webhooks</span>
+                        <span class="skill-badge px-4 py-2 rounded-full text-blue-300">Docker</span>
+                    </div>
+                    
+                    <p class="text-gray-400 mb-6">
+                        With over 3 years of experience in Telegram bot development, I've built bots for various industries including e-commerce, 
+                        customer support, content delivery, and community management.
+                    </p>
+                    
+                    <p class="text-gray-400">
+                        My approach focuses on creating scalable, maintainable solutions that deliver real value to clients. 
+                        I'm passionate about leveraging the latest AI technologies to create bots that are not just functional, but intelligent.
+                    </p>
+                </div>
+                
+                <!-- Experience Stats -->
+                <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
+                    <h3 class="text-2xl font-semibold text-white mb-8">What I Deliver</h3>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">High Performance</span>
+                                <span class="text-blue-400 font-medium">100%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">AI Integration</span>
+                                <span class="text-blue-400 font-medium">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">Scalability</span>
+                                <span class="text-blue-400 font-medium">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-gray-300">User Experience</span>
+                                <span class="text-blue-400 font-medium">98%</span>
+                            </div>
+                            <div class="w-full bg-gray-800 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full" style="width: 98%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-white mb-4 text-center">My Projects</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-3xl mx-auto">
+                Here are some of the Telegram bots I've built, showcasing different capabilities and use cases.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1: AI Telegram Bot -->
+                <div class="project-card bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-900 to-purple-900 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-xl text-blue-400"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-900/30 text-blue-400 rounded-full text-sm">Latest</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-3">AI-Powered Telegram Bot</h3>
+                    <p class="text-gray-400 mb-6">
+                        An intelligent Telegram bot with natural language processing, 
+                        context-aware responses, and multi-language support. Integrates with 
+                        OpenAI API for advanced conversational capabilities.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Aiogram</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">OpenAI API</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">SQLite</span>
+                    </div>
+                    
+                    <a href="#" class="text-blue-400 hover:text-blue-300 font-medium inline-flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Project 2: E-commerce Bot -->
+                <div class="project-card bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-900 to-blue-900 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shopping-cart text-xl text-green-400"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-green-900/30 text-green-400 rounded-full text-sm">E-commerce</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-3">E-Commerce Assistant Bot</h3>
+                    <p class="text-gray-400 mb-6">
+                        A comprehensive Telegram bot for online stores with product catalog browsing, 
+                        order processing, payment integration, and customer support automation.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Aiogram</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Stripe API</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">PostgreSQL</span>
+                    </div>
+                    
+                    <a href="#" class="text-blue-400 hover:text-blue-300 font-medium inline-flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Project 3: Community Management Bot -->
+                <div class="project-card bg-gray-900/50 border border-gray-800 rounded-xl p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-900 to-pink-900 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-xl text-purple-400"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-purple-900/30 text-purple-400 rounded-full text-sm">Community</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-semibold text-white mb-3">Community Manager Bot</h3>
+                    <p class="text-gray-400 mb-6">
+                        A Telegram bot for managing large communities with automated moderation, 
+                        user analytics, scheduled content delivery, and engagement tracking features.
+                    </p>
+                    
+                    <div class="flex flexwrap gap-2 mb-6">
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Python</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Aiogram</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Redis</span>
+                        <span class="px-3 py-1 bg-gray-800 text-gray-300 rounded-full text-xs">Analytics</span>
+                    </div>
+                    
+                    <a href="#" class="text-blue-400 hover:text-blue-300 font-medium inline-flex items-center">
+                        View Details <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-gray-900/50 to-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-white mb-4 text-center">Get In Touch</h2>
+            <p class="text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                Have a project in mind? Let's discuss how we can build an amazing Telegram bot for your needs.
+            </p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Contact Info -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
+                            <h3 class="text-2xl font-semibold text-white mb-6">Contact Information</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-blue-900/30 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fab fa-telegram text-2xl text-blue-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Telegram</h4>
+                                        <p class="text-gray-400">
+                                            <!-- Replace with your Telegram link -->
+                                            <a href="https://t.me/ibrohim_1507" target="_blank" class="hover:text-blue-400">@yourusername</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-envelope text-2xl text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Email</h4>
+                                        <p class="text-gray-400">
+                                            <!-- Replace with your email -->
+                                            <a href="mailto:hello@example.com" class="hover:text-blue-400">hello@example.com</a>
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center mr-4">
+                                        <i class="fas fa-map-marker-alt text-2xl text-gray-400"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-white font-medium">Location</h4>
+                                        <p class="text-gray-400">Remote • Worldwide</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8 pt-8 border-t border-gray-800">
+                                <h4 class="text-white font-medium mb-4">Preferred Communication</h4>
+                                <p class="text-gray-400">Telegram is the fastest way to reach me for project inquiries and collaboration opportunities.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-gray-900/50 border border-gray-800 rounded-xl p-8">
+                            <h3 class="text-2xl font-semibold text-white mb-6">Send a Message</h3>
+                            
+                            <form id="contact-form" class="space-y-6">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label for="name" class="block text-gray-300 mb-2">Your Name</label>
+                                        <input type="text" id="name" class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="John Doe">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="email" class="block text-gray-300 mb-2">Your Email</label>
+                                        <input type="email" id="email" class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="@gmail.com">
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label for="subject" class="block text-gray-300 mb-2">Subject</label>
+                                    <input type="text" id="subject" class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="Project Inquiry">
+                                </div>
+                                
+                                <div>
+                                    <label for="message" class="block text-gray-300 mb-2">Message</label>
+                                    <textarea id="message" rows="5" class="w-full bg-gray-800 border border-gray-700 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500" placeholder="Tell me about your project..."></textarea>
+                                </div>
+                                
+                                <button type="submit" class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 w-full">
+                                    Send Message <i class="fas fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                            
+                            <p class="text-gray-500 text-sm mt-6">
+                                * This is a demonstration form. To contact me, please use the Telegram link provided.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <a href="#" class="text-xl font-bold gradient-text">BotDev<span class="text-blue-500">.</span></a>
+                    <p class="text-gray-500 text-sm mt-2">Telegram Bot Developer & AI Integration Specialist</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="https://t.me/yourusername" target="_blank" class="text-gray-400 hover:text-blue-400 transition-colors">
+                        <i class="fab fa-telegram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-900 text-center text-gray-500 text-sm">
+                <p>&copy; <span id="current-year">2023</span> Your Name. All rights reserved. | Designed for Telegram Bot Developers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking a link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Form submission (demo)
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // In a real implementation, you would send this data to a server
+            // For demo purposes, we'll just show an alert
+            alert('Thank you for your message! This is a demo form. To contact me, please use the Telegram link provided.');
+            contactForm.reset();
+        });
+        
+        // Smooth scrolling for anchor links (alternative to CSS)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
